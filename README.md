@@ -1,6 +1,6 @@
 # Personal Expense Tracker
 
-![CI](https://github.com/USERNAME/personal-expense-tracker/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/panicDev/personal-expense-tracker/actions/workflows/ci.yml/badge.svg)
 
 A simple expense tracker built with Compose Multiplatform. Works on Android and iOS from a single Kotlin codebase.
 
