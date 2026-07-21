@@ -5,11 +5,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-// Design System: Swiss Minimal + Blue Accent
-// Source: UI Pro Max — "personal finance minimal swiss clean professional"
-// Colors: Monochrome zinc scale + blue-600 CTA, zinc-50 background
-// Mood: Clean, spacious, functional, high contrast, professional
-
+// Swiss minimal — blue accent, zinc neutrals
 private val ExpenseTrackerColors = lightColorScheme(
     primary = Color(0xFF2563EB),
     onPrimary = Color(0xFFFFFFFF),

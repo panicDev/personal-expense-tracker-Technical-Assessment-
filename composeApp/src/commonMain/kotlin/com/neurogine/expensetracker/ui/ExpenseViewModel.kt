@@ -81,6 +81,7 @@ class ExpenseViewModel(private val repository: ExpenseRepository) : ViewModel() 
     }
 
     private fun applyFilters(source: List<Expense>, state: ExpenseListUiState): List<Expense> {
+        // TODO: debounce search for large lists
         return source.filter { expense ->
             val matchesQuery = state.searchQuery.isBlank() ||
                 expense.title.contains(state.searchQuery, ignoreCase = true)

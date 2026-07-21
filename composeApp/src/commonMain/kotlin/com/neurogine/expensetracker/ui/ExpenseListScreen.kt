@@ -80,8 +80,7 @@ fun ExpenseListScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            // ── Summary hero ───────────────────────────────
-
+            // Summary card
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -123,8 +122,6 @@ fun ExpenseListScreen(
                 }
             }
 
-            // ── Search ─────────────────────────────────────
-
             OutlinedTextField(
                 value = state.searchQuery,
                 onValueChange = onSearchQueryChange,
@@ -150,8 +147,6 @@ fun ExpenseListScreen(
                 shape = MaterialTheme.shapes.medium
             )
 
-            // ── Category chips ──────────────────────────────
-
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -176,8 +171,6 @@ fun ExpenseListScreen(
                     )
                 }
             }
-
-            // ── Swipe hint onboarding ───────────────────
 
             AnimatedVisibility(
                 visible = state.showSwipeHint,
@@ -219,8 +212,6 @@ fun ExpenseListScreen(
                     }
                 }
             }
-
-            // ── Content ────────────────────────────────────
 
             when {
                 state.isLoading -> {
@@ -288,8 +279,7 @@ fun ExpenseListScreen(
         }
     }
 
-    // ── Error dialog ──────────────────────────────────────
-
+    // Error dialog
     if (state.error != null) {
         AlertDialog(
             onDismissRequest = onClearError,
@@ -311,8 +301,7 @@ fun ExpenseListScreen(
         )
     }
 
-    // ── Delete confirmation dialog ────────────────────────
-
+    // Delete confirm dialog
     deleteTarget?.let { expense ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
@@ -342,7 +331,7 @@ fun ExpenseListScreen(
     }
 }
 
-// ── Swipeable expense item ─────────────────────────────────
+// ── SwipeableExpenseItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -395,7 +384,7 @@ private fun SwipeableExpenseItem(
     )
 }
 
-// ── Expense card ──────────────────────────────────────────
+// ── ExpenseCard
 
 @Composable
 private fun ExpenseCard(

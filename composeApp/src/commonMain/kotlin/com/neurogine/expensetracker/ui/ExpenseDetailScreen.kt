@@ -47,8 +47,7 @@ fun ExpenseDetailScreen(
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // ── Amount hero ────────────────────────────────
-
+            // Amount
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.large,
@@ -78,8 +77,7 @@ fun ExpenseDetailScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // ── Info rows ──────────────────────────────────
-
+            // Info
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.medium,
@@ -118,8 +116,7 @@ fun ExpenseDetailScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // ── Delete button ──────────────────────────────
-
+            // Delete
             Button(
                 onClick = onDelete,
                 modifier = Modifier

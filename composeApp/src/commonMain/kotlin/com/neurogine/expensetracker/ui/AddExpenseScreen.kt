@@ -90,8 +90,7 @@ fun AddExpenseScreen(
         ) {
             Spacer(modifier = Modifier.height(4.dp))
 
-            // ── Title ──────────────────────────────────────
-
+            // Title
             OutlinedTextField(
                 value = state.title,
                 onValueChange = onTitleChange,
@@ -106,8 +105,7 @@ fun AddExpenseScreen(
                 shape = MaterialTheme.shapes.medium
             )
 
-            // ── Amount ────────────────────────────────────
-
+            // Amount
             OutlinedTextField(
                 value = state.amount,
                 onValueChange = onAmountChange,
@@ -123,8 +121,7 @@ fun AddExpenseScreen(
                 shape = MaterialTheme.shapes.medium
             )
 
-            // ── Date ──────────────────────────────────────
-
+            // Date
             Box(modifier = Modifier.fillMaxWidth()) {
                 OutlinedTextField(
                     value = state.date,
@@ -146,8 +143,7 @@ fun AddExpenseScreen(
                 )
             }
 
-            // ── Category dropdown ──────────────────────────
-
+            // Category
             var expanded by remember { mutableStateOf(false) }
             ExposedDropdownMenuBox(
                 expanded = expanded,
@@ -180,8 +176,7 @@ fun AddExpenseScreen(
                 }
             }
 
-            // ── Error ─────────────────────────────────────
-
+            // Error
             AnimatedVisibility(
                 visible = state.error != null && state.fieldError == null,
                 enter = fadeIn(),
@@ -198,8 +193,7 @@ fun AddExpenseScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // ── Submit button ──────────────────────────────
-
+            // Submit
             Button(
                 onClick = onSubmit,
                 modifier = Modifier
@@ -215,8 +209,7 @@ fun AddExpenseScreen(
         }
     }
 
-    // ── Date picker dialog ─────────────────────────────────
-
+    // Date picker
     if (showDatePicker) {
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },

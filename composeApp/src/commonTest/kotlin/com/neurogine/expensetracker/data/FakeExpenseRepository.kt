@@ -6,6 +6,7 @@ class FakeExpenseRepository : ExpenseRepository {
     private val expenses = mutableListOf<Expense>()
     private var nextId = 1L
 
+    // For testing error paths — throw once then reset
     var getAllExpensesError: String? = null
     var addExpenseError: String? = null
     var deleteExpenseError: String? = null

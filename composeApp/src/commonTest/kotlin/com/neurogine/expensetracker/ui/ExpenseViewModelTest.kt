@@ -41,7 +41,7 @@ class ExpenseViewModelTest {
 
     private fun createViewModel() = ExpenseViewModel(fakeRepo)
 
-    // ── loadExpenses ──────────────────────────────────────────
+    // loadExpenses
 
     @Test
     fun `loadExpenses sets list and total from repository`() = runTest {
@@ -69,7 +69,7 @@ class ExpenseViewModelTest {
         assertFalse(state.isLoading)
     }
 
-    // ── submitExpense (validation) ────────────────────────────
+    // submitExpense
 
     @Test
     fun `submitExpense rejects blank title`() = runTest {
@@ -137,10 +137,10 @@ class ExpenseViewModelTest {
         assertNull(vm.addState.value.error)
     }
 
-    // ── deleteExpense ─────────────────────────────────────────
+    // deleteExpense
 
     @Test
-    fun `deleteExpense removes item and refreshes list`() = runTest {
+    fun `delete removes item and refreshes`() = runTest {
         fakeRepo.addExpense("Lunch", 50000.0, "2025-01-15", "Food")
         val expenses = fakeRepo.getAllExpenses()
         val id = expenses.first().id
@@ -165,7 +165,7 @@ class ExpenseViewModelTest {
         assertTrue(vm.listState.value.error!!.contains("delete failed"))
     }
 
-    // ── update fields ─────────────────────────────────────────
+    // update fields
 
     @Test
     fun `updateTitle changes state and clears error`() {
@@ -195,7 +195,7 @@ class ExpenseViewModelTest {
         assertEquals("Transport", vm.addState.value.category)
     }
 
-    // ── resetAddState ─────────────────────────────────────────
+    // resetAddState
 
     @Test
     fun `resetAddState clears form and defaults date to today`() {
@@ -215,7 +215,7 @@ class ExpenseViewModelTest {
         assertFalse(state.isSuccess)
     }
 
-    // ── clearError ────────────────────────────────────────────
+    // clearError
 
     @Test
     fun `clearError clears list error`() = runTest {
@@ -229,7 +229,7 @@ class ExpenseViewModelTest {
         assertNull(vm.listState.value.error)
     }
 
-    // ── search / filter ───────────────────────────────────────
+    // search / filter
 
     @Test
     fun `search filters expenses by title case-insensitive`() = runTest {
